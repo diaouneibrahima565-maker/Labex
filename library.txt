@@ -271,6 +271,7 @@ add_executable(labex main.cpp menu.cpp library.cpp storage.cpp)
 Beginner
 https://cmake.org/cmake/help/latest/command/add_executable.html
 Ninja
+Ninja
 Build Tools
 A build tool designed to execute dependency-based build operations efficiently.
 ninja -C build_directory
