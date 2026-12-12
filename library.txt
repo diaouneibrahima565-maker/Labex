@@ -1,0 +1,295 @@
+cout
+C++
+Input/Output
+Displays output
+cout << value;
+cout << 25;
+Beginner
+cppreference.com
+cin
+C++
+Input/Output
+Reads standard input
+cin >> variables;
+cin >> age;
+Beginner
+cppreference.com
+vector
+C++
+Standard Library / Containers
+A dynamic array that stores elements of the same type in contiguous memory and automatically manages storage as elements are added or removed.
+#include <vector> | std::vector<data_type> name;
+std::vector<int> numbers = {10, 20, 30}; numbers.push_back(40);
+Beginner to Intermediate
+https://en.cppreference.com/w/cpp/container/vector
+push_back()
+C++
+Standard Library / Vector Operations
+Adds a new element to the end of a vector, increasing its size by one.
+vector_name.push_back(value);
+std::vector<int> numbers = {10, 20}; numbers.push_back(30);
+Beginner
+https://en.cppreference.com/w/cpp/container/vector/push_back
+pop_back()
+C++
+Standard Library / Vector Operations
+Removes the last element of a vector. The vector must not be empty.
+vector_name.pop_back();
+std::vector<int> numbers = {10, 20, 30}; numbers.pop_back();
+Beginner
+https://en.cppreference.com/w/cpp/container/vector/pop_back
+size()
+C++
+Standard Library / Vector Operations
+Returns the number of elements currently stored in a vector.
+vector_name.size();
+std::vector<int> numbers = {10, 20, 30}; std::cout << numbers.size();
+Beginner
+https://en.cppreference.com/w/cpp/container/vector/size
+empty()
+C++
+Standard Library / Vector Operations
+Returns true if the vector contains no elements and false otherwise.
+vector_name.empty();
+std::vector<int> numbers; if (numbers.empty()) { std::cout << "Empty"; }
+Beginner
+https://en.cppreference.com/w/cpp/container/vector/empty
+clear()
+C++
+Standard Library / Vector Operations
+Removes all elements from a vector, setting its size to zero without reducing its capacity.
+vector_name.clear();
+std::vector<int> numbers = {10, 20, 30}; numbers.clear();
+Beginner
+https://en.cppreference.com/w/cpp/container/vector/clear
+at()
+C++
+Standard Library / Vector Element Access
+Accesses an element at a specified zero-based index and throws std::out_of_range if the index is invalid.
+vector_name.at(index);
+std::vector<int> numbers = {10, 20, 30}; std::cout << numbers.at(1);
+Beginner
+https://en.cppreference.com/w/cpp/container/vector/at
+capacity()
+C++
+Standard Library / Vector Memory Management
+Returns the number of elements a vector can hold before requiring additional storage allocation.
+vector_name.capacity();
+std::vector<int> numbers = {10, 20, 30}; std::cout << numbers.capacity();
+Intermediate
+https://en.cppreference.com/w/cpp/container/vector/capacity
+reserve()
+C++
+Standard Library / Vector Memory Management
+Requests capacity for at least a specified number of elements without changing the vector's size.
+vector_name.reserve(amount);
+std::vector<int> numbers; numbers.reserve(100);
+Intermediate
+https://en.cppreference.com/w/cpp/container/vector/reserve
+tolower()
+C++
+Standard Library / Character Manipulation
+Converts an uppercase character to its lowercase equivalent when available in the current C locale.
+#include <cctype> | std::tolower(character);
+char result = static_cast<char>(std::tolower(static_cast<unsigned char>('A')));
+Beginner
+https://en.cppreference.com/w/cpp/string/byte/tolower
+find()
+C++
+Standard Library / String Operations
+Searches a string for a character or substring and returns the first matching index or string::npos.
+string_name.find(substring);
+std::string text = "Hello World"; std::cout << text.find("World");
+Beginner
+https://en.cppreference.com/w/cpp/string/basic_string/find
+string::npos
+C++
+Standard Library / String Constants
+A special constant used by string searching functions to indicate that no matching position was found.
+std::string::npos
+if (text.find("Hello") != std::string::npos) { std::cout << "Found"; }
+Beginner
+https://en.cppreference.com/w/cpp/string/basic_string/npos
+transform()
+C++
+Standard Library / Algorithms
+Applies an operation to elements in an input range and writes the results into an output range.
+#include <algorithm> | std::transform(first, last, destination, operation);
+std::transform(numbers.begin(), numbers.end(), numbers.begin(), [](int n) { return n * 2; });
+Intermediate
+https://en.cppreference.com/w/cpp/algorithm/transform
+Function declaration
+C++
+Functions / Modular Programming
+Introduces a function's name, return type and parameter types without providing its implementation.
+return_type function_name(parameter_list);
+int multiply(int a, int b);
+Beginner
+https://en.cppreference.com/w/cpp/language/function
+Function definition
+C++
+Functions / Modular Programming
+Provides a function declaration together with the body containing its implementation.
+return_type function_name(parameters) { statements; }
+int multiply(int a, int b) { return a * b; }
+Beginner
+https://en.cppreference.com/w/cpp/language/function
+Header file
+C++
+Modular Programming
+A file commonly used to share declarations and type definitions between source files.
+#include "header.h"
+#include "menu.h"
+Beginner
+https://gcc.gnu.org/onlinedocs/cpp/Header-Files.html
+#pragma once
+C++
+Preprocessor / Modular Programming
+A widely supported nonstandard preprocessor directive that prevents repeated inclusion of a header in one translation unit.
+#pragma once
+#pragma once
+Beginner
+https://gcc.gnu.org/onlinedocs/cpp/Pragmas.html
+Linker
+C++
+Compilation / Build System
+A tool that combines compiled object files and libraries while resolving references between them.
+g++ source1.cpp source2.cpp -o executable
+g++ main.cpp menu.cpp -o labex.exe
+Intermediate
+https://gcc.gnu.org/onlinedocs/gcc/Link-Options.html
+Translation unit
+C++
+Compilation / Build System
+A source file together with its included headers and other content after preprocessing.
+g++ -c source.cpp -o source.o
+g++ -c menu.cpp -o menu.o
+Intermediate
+https://en.cppreference.com/w/cpp/language/translation_phases
+Header dependency
+C++
+Modular Programming
+A header or type definition required by another header or source file for successful compilation.
+#include "required_header.h"
+#include "concept.h"
+Beginner
+https://gcc.gnu.org/onlinedocs/cpp/Header-Files.html
+Self-contained header
+C++
+Modular Programming
+A header that includes or declares everything necessary to understand its own declarations.
+#pragma once | #include required_dependencies
+#include <vector>
+Intermediate
+C++ Core Guidelines SF.11
+Information hiding
+Software Engineering
+Software Architecture
+A design principle that conceals internal implementation details behind a defined interface.
+Expose an interface and conceal implementation details.
+Expose searchConcept() while keeping toLowerCase() internal.
+Intermediate
+David Parnas - On the Criteria To Be Used in Decomposing Systems into Modules
+Internal linkage
+C++
+Compilation / Linkage
+A property that restricts an entity's name to its translation unit for linkage purposes.
+static return_type function_name(parameters);
+static int calculate(int value) { return value * 2; }
+Intermediate
+https://en.cppreference.com/w/cpp/language/storage_duration
+Public interface
+Software Engineering
+Software Architecture
+The exposed operations through which other components interact with a software module.
+Declare externally accessible operations in a header.
+void browseLibrary(const std::vector<Concept>& library);
+Intermediate
+Labex modular architecture
+Abstraction
+Software Engineering
+Software Architecture
+A design principle that exposes essential functionality while hiding unnecessary implementation details.
+Define an interface for an operation.
+libraryExists(error);
+Intermediate
+Labex modular architecture
+Loose coupling
+Software Engineering
+Software Architecture
+A design principle that minimizes unnecessary dependencies between software components.
+Communicate through well-defined interfaces.
+main.cpp calls storage functions without implementing file operations.
+Intermediate
+Software architecture principles
+Named constant
+C++
+Variables / Constants
+An immutable named value used to improve readability and avoid repeating literal values.
+const data_type CONSTANT_NAME = value;
+const std::string LIBRARY_FILE = "library.txt";
+Beginner
+https://en.cppreference.com/w/cpp/language/cv
+Persistence
+Software Engineering
+Data Management
+The ability to retain information beyond the lifetime of a running program.
+Save data to persistent storage and retrieve it when needed.
+saveLibrary(library);
+Beginner
+Labex storage architecture
+Storage layer
+Software Engineering
+Software Architecture
+A component responsible for managing how application data is stored and retrieved.
+Expose storage operations through a defined interface.
+bool loadLibrary(std::vector<Concept>& library);
+Intermediate
+Labex storage architecture
+CMake
+CMake
+Build Systems
+A cross-platform build system generator that configures software projects and generates instructions for underlying build tools.
+cmake -S source_directory -B build_directory
+cmake -S . -B build
+Intermediate
+https://cmake.org/documentation/
+CMakeLists.txt
+CMake
+Build Configuration
+The primary configuration file containing instructions that define how CMake should configure a project.
+cmake_minimum_required(VERSION version)
+cmake_minimum_required(VERSION 3.20)
+Beginner
+https://cmake.org/cmake/help/latest/
+add_executable()
+CMake
+Build Targets
+Creates an executable target from a specified collection of source files.
+add_executable(target_name source_files)
+add_executable(labex main.cpp menu.cpp library.cpp storage.cpp)
+Beginner
+https://cmake.org/cmake/help/latest/command/add_executable.html
+Ninja
+Build Tools
+A build tool designed to execute dependency-based build operations efficiently.
+ninja -C build_directory
+ninja -C build
+Intermediate
+https://ninja-build.org/
+Incremental compilation
+Software Engineering
+Build Systems
+A build technique that recompiles affected source files while reusing unchanged compiled outputs.
+cmake --build build_directory
+cmake --build build
+Intermediate
+https://cmake.org/documentation/
+Out-of-source build
+Software Engineering
+Build Systems
+A build organization method that stores generated build files separately from original source files.
+cmake -S source_directory -B build_directory
+cmake -S . -B build
+Intermediate
+https://cmake.org/documentation/

@@ -1,0 +1,309 @@
+# Labex
+
+**Programming Knowledge Library | DI-ZONE Ecosystem**
+
+![Version](https://img.shields.io/badge/version-0.2.4-blue)
+![Language](https://img.shields.io/badge/language-C%2B%2B17-00599C)
+![Build System](https://img.shields.io/badge/build-CMake-064F8C)
+![Status](https://img.shields.io/badge/status-In%20Development-orange)
+![Platform](https://img.shields.io/badge/platform-Windows-0078D4)
+
+## Overview
+
+Labex is a programming knowledge library designed to help developers learn, organize, explore, and retrieve programming concepts across different languages and technical disciplines.
+
+The project aims to provide a centralized environment where users can access programming definitions, syntax, practical examples, difficulty levels, and documentation sources without having to search through multiple resources.
+
+Labex is part of the DI-ZONE ecosystem, a collection of independent software projects focused on technology, education, productivity, and research.
+
+## Project Objectives
+
+- Build a centralized programming knowledge library.
+- Make programming concepts easy to discover and understand.
+- Support multiple programming languages and technical disciplines.
+- Provide practical syntax examples and documentation references.
+- Develop a scalable and maintainable software architecture.
+- Progressively evolve from a command-line application into a graphical learning platform.
+
+## Current Features
+
+### Knowledge Management
+
+- Browse stored programming concepts.
+- Add new concepts through an interactive interface.
+- Organize concepts by language, category, and difficulty.
+- Store definitions, syntax, examples, and documentation sources.
+
+### Search Engine
+
+- Case-insensitive searching.
+- Partial string matching.
+- Searching across concept names, languages, and categories.
+- Multiple search results.
+- Search result counting.
+- Empty input validation.
+
+### Persistent Storage
+
+- Local text-based storage.
+- Concept serialization and deserialization.
+- Automatic loading at application startup.
+- Manual saving of new concepts.
+- Default library initialization.
+- File validation and error handling.
+
+### Software Architecture
+
+- Modular C++ architecture.
+- Separate header and implementation files.
+- Information hiding and internal helper functions.
+- Separation of application logic, interface, and storage.
+- CMake-based build configuration.
+
+## Technology Stack
+
+| Technology           | Purpose                                          |
+| -------------------- | ------------------------------------------------ |
+| C++17                | Core application development                     |
+| C++ Standard Library | Data structures, algorithms, and file operations |
+| CMake                | Build configuration and generation               |
+| Ninja                | Build execution                                  |
+| GCC / G++            | Compilation and linking                          |
+| Git                  | Version control                                  |
+| SQLite               | Planned database integration                     |
+| SQL                  | Database management                              |
+| Qt                   | Planned graphical user interface                 |
+
+## Project Structure
+
+```text
+Labex/
+├── main.cpp
+├── concept.h
+├── menu.h
+├── menu.cpp
+├── library.h
+├── library.cpp
+├── storage.h
+├── storage.cpp
+├── library.txt
+├── CMakeLists.txt
+├── .gitignore
+└── README.md
+```
+
+### Module Responsibilities
+
+| Module                  | Responsibility                              |
+| ----------------------- | ------------------------------------------- |
+| main.cpp                | Application execution and coordination      |
+| concept.h               | Programming concept data structure          |
+| menu.h / menu.cpp       | Command-line interface and navigation       |
+| library.h / library.cpp | Concept management and search functionality |
+| storage.h / storage.cpp | Persistent storage and file operations      |
+| library.txt             | Programming knowledge dataset               |
+| CMakeLists.txt          | Project build configuration                 |
+
+## Architecture
+
+```text
+                     LABEX
+                       |
+                    main.cpp
+                       |
+        +--------------+--------------+
+        |              |              |
+    Menu Module   Library Module  Storage Module
+        |              |              |
+    Navigation    Search & CRUD   File Operations
+                       |              |
+                   concept.h      library.txt
+```
+
+Labex follows a modular architecture in which individual components have separate responsibilities. This design improves maintainability and prepares the application for future database and graphical interface integration.
+
+## Concept Data Model
+
+Each programming concept currently contains eight fields:
+
+| Field      | Description                                   |
+| ---------- | --------------------------------------------- |
+| Name       | Name of the programming concept               |
+| Language   | Associated programming language or technology |
+| Category   | Technical classification                      |
+| Definition | Explanation of the concept                    |
+| Syntax     | General usage syntax                          |
+| Example    | Practical implementation example              |
+| Difficulty | Concept difficulty level                      |
+| Source     | Documentation or reference source             |
+
+### Example Concept
+
+```text
+Name: vector
+Language: C++
+Category: Standard Library / Containers
+Definition: A dynamically sized array.
+Syntax: std::vector<data_type> name;
+Example: std::vector<int> numbers = {10, 20, 30};
+Difficulty: Beginner to Intermediate
+Source: https://en.cppreference.com/w/cpp/container/vector
+```
+
+## Getting Started
+
+### Prerequisites
+
+- A C++17-compatible compiler.
+- CMake 3.20 or newer.
+- Ninja build system.
+- Git (optional, for cloning the repository).
+
+The current development environment uses GCC through MSYS2 UCRT64 on Windows.
+
+### Building with CMake
+
+From the root directory of the project, configure the build:
+
+```powershell
+cmake -S . -B build -G Ninja -DCMAKE_CXX_COMPILER=g++ -DCMAKE_BUILD_TYPE=Debug
+```
+
+Build the application:
+
+```powershell
+cmake --build build
+```
+
+Run Labex:
+
+```powershell
+.\build\labex.exe
+```
+
+### Manual Compilation
+
+Labex can also be compiled directly using G++:
+
+```powershell
+g++ -std=c++17 -Wall -Wextra main.cpp menu.cpp library.cpp storage.cpp -o labex.exe
+```
+
+Run the executable:
+
+```powershell
+.\labex.exe
+```
+
+Run the application from the project root so that Labex can locate its local knowledge dataset.
+
+## Application Preview
+
+```text
+=============================
+             Labex
+Programming Knowledge Library
+Version 0.2.4
+=============================
+
+Library loaded successfully!
+
+MAIN MENU
+
+1. Browse library
+2. Search concept
+3. Add concept
+4. About Labex
+5. Save library
+6. Exit
+
+Select an option:
+```
+
+## Development Roadmap
+
+### Phase I — Core Foundation
+
+- [x] v0.1.0 — Initial application structure
+- [x] v0.1.1 — Vector-based concept management
+- [x] v0.1.2 — Basic search engine
+- [x] v0.1.3 — Interactive menu and concept creation
+- [x] v0.2.0 — Persistent text-based storage
+- [x] v0.2.1 — Initial knowledge dataset
+- [x] v0.2.2 — Advanced search engine
+- [x] v0.2.3 — Modular software architecture
+- [ ] v0.2.4 — CMake and build automation verification
+
+### Phase II — Database and Architecture
+
+- [ ] v0.3.0 — SQLite integration and data migration
+- [ ] v0.3.1 — Relational database architecture
+- [ ] v0.3.2 — Database optimization and transactions
+- [ ] v0.4.0 — Object-oriented architecture
+
+### Phase III — Application Expansion
+
+- [ ] v0.5.0 — Graphical user interface
+- [ ] v0.6.0 — External documentation integration
+- [ ] v0.7.0 — Interactive learning center
+- [ ] v0.8.0 — Programming language comparison
+- [ ] v0.9.0 — Code playground
+- [ ] v0.9.5 — Testing, optimization, and stability improvements
+- [ ] v1.0.0 — First stable release
+
+The roadmap may evolve as development progresses.
+
+## Long-Term Vision
+
+Labex aims to become more than a programming reference library. Its long-term goal is to provide an integrated learning environment where developers can explore programming languages, understand computer science concepts, compare technologies, practice implementations, and develop their technical knowledge.
+
+Potential future capabilities include:
+
+- Personalized learning paths.
+- Programming exercises.
+- Knowledge assessments.
+- Code execution and experimentation.
+- Bookmarks and favorites.
+- Learning progress tracking.
+- AI-assisted explanations.
+- Integration with other DI-ZONE applications.
+
+## Development Philosophy
+
+Labex is an independent educational software engineering project developed alongside my Computer Science studies.
+
+Rather than relying entirely on automated code generation, I am building the application progressively to develop a practical understanding of programming fundamentals, algorithms, data structures, databases, software architecture, and development tools.
+
+Artificial intelligence is used as a learning resource for technical explanations, architectural guidance, debugging assistance, pseudocode, and code reviews.
+
+The objective is not simply to create a functional application, but to understand the engineering principles behind its implementation.
+
+## Documentation Sources
+
+Labex uses established programming documentation and technical references, including:
+
+- [cppreference](https://en.cppreference.com/)
+- [CMake Documentation](https://cmake.org/documentation/)
+- [GCC Documentation](https://gcc.gnu.org/onlinedocs/)
+- [SQLite Documentation](https://www.sqlite.org/docs.html)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+Additional documentation sources will be introduced as the knowledge library expands.
+
+## Author
+
+**Ibrahima Diaoune**
+
+Computer Science Student | GEORGIA STATE UNIVERSITY
+
+Independent developer of the DI-ZONE ecosystem.
+
+## Project Status
+
+Labex is currently under active development and has not yet reached its first stable release. Features, architecture, and implementation details are subject to change.
+
+---
+
+**Labex — Learn. Explore. Build.**
+
+A DI-ZONE Project.

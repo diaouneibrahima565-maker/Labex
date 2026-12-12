@@ -1,0 +1,26 @@
+# Build directories
+build/
+build-release/
+
+# Compiled files
+*.exe
+*.o
+*.obj
+
+# Practice database
+labex_practice.db
+labex_practice.db-journal
+labex_practice.db-wal
+labex_practice.db-shm
+
+# CMake generated files
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+build.ninja
+.ninja_deps
+.ninja_log
+
+# Temporary files
+*.tmp
+*.bak
