@@ -175,6 +175,14 @@ Build the application:
 cmake --build build
 ```
 
+Run the CLI smoke test with CTest. It checks the bundled library, a search,
+saving and reloading a new concept, and rejection of incomplete records.
+All writes go to a disposable copy in the build directory.
+
+```powershell
+ctest --test-dir build --output-on-failure
+```
+
 Run Labex:
 
 ```powershell

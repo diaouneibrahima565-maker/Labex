@@ -155,7 +155,7 @@ C++
 Compilation / Build System
 A tool that combines compiled object files and libraries while resolving references between them.
 g++ source1.cpp source2.cpp -o executable
-g++ main.cpp menu.cpp -o labex.exe
+g++ -std=c++17 main.cpp menu.cpp library.cpp storage.cpp -o labex.exe
 Intermediate
 https://gcc.gnu.org/onlinedocs/gcc/Link-Options.html
 Translation unit
@@ -272,6 +272,7 @@ Beginner
 https://cmake.org/cmake/help/latest/command/add_executable.html
 Ninja
 Build Tools
+Build Systems
 A build tool designed to execute dependency-based build operations efficiently.
 ninja -C build_directory
 ninja -C build
