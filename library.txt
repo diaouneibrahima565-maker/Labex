@@ -294,3 +294,51 @@ cmake -S source_directory -B build_directory
 cmake -S . -B build
 Intermediate
 https://cmake.org/documentation/
+Parameterized query
+SQL
+Database Operations
+An SQL statement containing placeholders for values supplied separately during execution.
+SELECT columns FROM table_name WHERE column = ?;
+SELECT name FROM concepts WHERE name = ?;
+Intermediate
+SQLite Documentation
+Parameter binding
+SQL / C++
+Database Integration
+The process of associating external data values with placeholders in a prepared SQL statement.
+sqlite3_bind_text(stmt, index, value, length, destructor);
+sqlite3_bind_text(stmt, 1, query.c_str(), -1, SQLITE_TRANSIENT);
+Intermediate
+https://sqlite.org/c3ref/bind_blob.html
+c_str()
+C++
+Standard Library / String Operations
+Returns a pointer to the null-terminated character representation of a C++ string.
+string_name.c_str();
+std::string text = "Labex"; const char *ptr = text.c_str();
+Beginner
+https://en.cppreference.com/w/cpp/string/basic_string/c_str
+SQLITE_TRANSIENT
+C / C++
+SQLite / Resource Management
+A constant indicating that SQLite must copy the supplied text or binary data during parameter binding.
+sqlite3_bind_text(stmt, index, value, -1, SQLITE_TRANSIENT);
+sqlite3_bind_text(stmt, 1, query.c_str(), -1, SQLITE_TRANSIENT);
+Intermediate
+https://sqlite.org/c3ref/bind_blob.html
+LIKE
+SQL
+Query Operations
+An SQL operator used to match text against a pattern containing optional wildcard characters.
+SELECT columns FROM table_name WHERE column LIKE pattern;
+SELECT name FROM concepts WHERE name LIKE '%vec%';
+Beginner
+SQLite Documentation
+SQL injection
+Cybersecurity
+Application Security
+A vulnerability in which untrusted input is interpreted as part of an SQL instruction rather than as data.
+Use parameterized queries to separate SQL instructions from external input.
+SELECT name FROM concepts WHERE name = ?;
+Intermediate
+OWASP SQL Injection Prevention Cheat Sheet

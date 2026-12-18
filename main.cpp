@@ -7,6 +7,7 @@
 #include "menu.h"
 #include "library.h"
 #include "storage.h"
+#include "database.h"
 
 using namespace std;
 
@@ -37,6 +38,24 @@ int main()
     {
         initializeLibrary(library);
         cout << "Default library initialized." << endl;
+    }
+
+    sqlite3 *db = nullptr;
+
+    if (!openDatabase(db, "labex.db"))
+    {
+        return 1;
+    }
+
+    if (!initializeDatabase(db))
+    {
+        closeDatabase(db);
+        return 1;
+    }
+
+    if (!closeDatabase(db))
+    {
+        return 1;
     }
 
     bool running = true;
