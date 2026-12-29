@@ -1,4 +1,6 @@
 #pragma once
+
+#include <cstdint>
 #include <string>
 
 struct Concept
@@ -11,4 +13,6 @@ struct Concept
     std::string example;
     std::string difficulty;
     std::string source;
+
+    std::int64_t id = 0;
 };

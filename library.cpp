@@ -81,59 +81,42 @@ void browseLibrary(const vector<Concept> &library)
     }
 }
 
-void addConcept(vector<Concept> &library)
+bool readConcept(Concept &newConcept)
 {
-    Concept newConcept;
-
     cout << "ADD NEW CONCEPT" << endl;
     cout << endl;
+
     cout << "Enter name of concept: ";
     if (!getline(cin, newConcept.name))
-    {
-        return;
-    }
+        return false;
 
     cout << "Enter language of origin: ";
     if (!getline(cin, newConcept.language))
-    {
-        return;
-    }
+        return false;
 
     cout << "Category: ";
     if (!getline(cin, newConcept.category))
-    {
-        return;
-    }
+        return false;
 
     cout << "Definition: ";
     if (!getline(cin, newConcept.definition))
-    {
-        return;
-    }
+        return false;
 
     cout << "Syntax: ";
     if (!getline(cin, newConcept.syntax))
-    {
-        return;
-    }
+        return false;
 
     cout << "Example of use: ";
     if (!getline(cin, newConcept.example))
-    {
-        return;
-    }
+        return false;
 
     cout << "What's the difficulty: ";
     if (!getline(cin, newConcept.difficulty))
-    {
-        return;
-    }
+        return false;
 
     cout << "What's the source: ";
     if (!getline(cin, newConcept.source))
-    {
-        return;
-    }
+        return false;
 
     if (newConcept.name.empty() ||
         newConcept.language.empty() ||
@@ -145,13 +128,10 @@ void addConcept(vector<Concept> &library)
         newConcept.source.empty())
     {
         cout << "All fields are required." << endl;
-        return;
+        return false;
     }
 
-    library.push_back(newConcept);
-
-    cout << "Concept added successfully!" << endl;
-    cout << "Total concepts: " << library.size() << endl;
+    return true;
 }
 
 void initializeLibrary(vector<Concept> &library)
