@@ -37,5 +37,5 @@ void displayAbout()
     cout << "version: 0.3.0" << endl;
     cout << "Built with: C++" << endl;
     cout << "Purpose: Learning and exploring programming languages." << endl;
-    cout << "Ecosystem: DI-ZONE" << endl;
+    cout << "Ecosystem: Steadyglen" << endl;
 }

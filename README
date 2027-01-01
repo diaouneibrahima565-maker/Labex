@@ -1,6 +1,6 @@
 # Labex
 
-**Programming Knowledge Library | DI-ZONE Ecosystem**
+**Programming Knowledge Library | Steadyglen Ecosystem**
 
 ![Version](https://img.shields.io/badge/version-0.2.4-blue)
 ![Language](https://img.shields.io/badge/language-C%2B%2B17-00599C)
@@ -14,7 +14,7 @@ Labex is a programming knowledge library designed to help developers learn, orga
 
 The project aims to provide a centralized environment where users can access programming definitions, syntax, practical examples, difficulty levels, and documentation sources without having to search through multiple resources.
 
-Labex is part of the DI-ZONE ecosystem, a collection of independent software projects focused on technology, education, productivity, and research.
+Labex is part of the Steadyglen ecosystem, a collection of independent software projects focused on technology, education, productivity, and research.
 
 ## Project Objectives
 
@@ -266,7 +266,7 @@ Potential future capabilities include:
 - Bookmarks and favorites.
 - Learning progress tracking.
 - AI-assisted explanations.
-- Integration with other DI-ZONE applications.
+- Integration with other Steadyglen applications.
 
 ## Development Philosophy
 
@@ -296,7 +296,7 @@ Additional documentation sources will be introduced as the knowledge library exp
 
 Computer Science Student | GEORGIA STATE UNIVERSITY
 
-Independent developer of the DI-ZONE ecosystem.
+Independent developer of the Steadyglen ecosystem.
 
 ## Project Status
 
@@ -306,4 +306,4 @@ Labex is currently under active development and has not yet reached its first st
 
 **Labex — Learn. Explore. Build.**
 
-A DI-ZONE Project.
+A Steadyglen Project.
