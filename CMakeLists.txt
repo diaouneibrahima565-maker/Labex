@@ -59,3 +59,25 @@ add_executable(database_delete_test
 target_compile_features(database_delete_test PRIVATE cxx_std_17)
 target_compile_options(database_delete_test PRIVATE -Wall -Wextra)
 target_link_libraries(database_delete_test PRIVATE SQLite3::SQLite3)
+
+# Labex graphical interface
+
+option(LABEX_BUILD_GUI "Build Labex graphical interface" OFF)
+
+if(LABEX_BUILD_GUI)
+
+    find_package(Qt6 REQUIRED COMPONENTS Widgets)
+
+    qt_add_executable(labex_gui
+            gui/main.cpp
+            gui/mainwindow.cpp
+            gui/mainwindow.h
+    )
+
+    target_compile_features(labex_gui PRIVATE cxx_std_17)
+
+    target_compile_options(labex_gui PRIVATE -Wall -Wextra)
+
+    target_link_libraries(labex_gui PRIVATE Qt6::Widgets)
+
+endif()
